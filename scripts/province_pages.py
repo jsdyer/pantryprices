@@ -97,6 +97,7 @@ def publish_provinces(stage):
 <tbody>{"".join(body_rows)}</tbody><tfoot><tr><th scope="row">Basket total</th><td>{money(old_total)}</td><td>{money(new_total)}</td><td>{delta}</td></tr></tfoot></table></div>
 {national_note}<p class="actions"><a href="../../?{query}#basket">Adjust this {name} basket</a> · <a href="../">Compare all provinces</a></p></section>
 <section><h2>Using these prices</h2><p>Compare your receipt with the same package sizes. Monthly averages combine transactions at participating retailers across {name}. Local stores, sales and brands can differ. A missing price leaves the basket total unreported.</p>
+<p>To see how a pay raise compares with the broader cost of living, open <a href="https://coolcode.ca/wagewindow/places/{slug}">wages and inflation in {name}</a>.</p>
 {source}<p><a href="../../?coffeeProvince={code}#coffee">Explore coffee prices in {name}</a></p></section>'''
         write_page(stage, "provinces/" + slug, title, summary, content)
         urls.append(BASE + "provinces/" + slug)
