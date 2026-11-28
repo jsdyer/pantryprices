@@ -57,5 +57,9 @@
         ]
       }
     ]
+  },
+  "result_directory": {
+    "path": "provinces/",
+    "title": "Grocery basket prices by province"
   }
 }

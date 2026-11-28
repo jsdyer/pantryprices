@@ -4,6 +4,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
 
@@ -33,6 +34,25 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_province_pages_cover_the_directory_and_keep_missing_items_unknown(self):
+        path = self.root / "web/data/edition.json"
+        data = json.loads(path.read_text())
+        data["tables"]["scanner"]["regions"]["Ontario"]["values"]["butter"][-1] = None
+        path.write_text(json.dumps(data))
+        build(self.root)
+        dist = self.root / "dist"
+        urls = [node.text for node in ET.parse(dist / "sitemap.xml").iterfind(".//{*}loc")]
+        base = "https://coolcode.ca/pantryprices/"
+        self.assertEqual(len(set(urls)), 12)
+        for url in urls:
+            self.assertIn(f'rel="canonical" href="{url}"',
+                          (dist / url.removeprefix(base) / "index.html").read_text())
+        ontario = (dist / "provinces/ontario/index.html").read_text()
+        self.assertIn("A complete total is unavailable", ontario)
+        self.assertIn('basketRegion=Ontario', ontario)
+        self.assertNotIn("below the Canadian basket", ontario)
+        self.assertNotIn("Whitehorse", (dist / "sitemap.xml").read_text())
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

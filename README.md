@@ -3,7 +3,7 @@
 Price the same grocery basket at two dates using Canadian retail prices. Select a series, geography, period and package quantities. The current scanner table also compares that basket across available geographies. [Open Pantry Prices](https://coolcode.ca/pantryprices/)
 
 <!-- coolcode:guide -->
-One 454 g butter, one 675 g white bread and a dozen eggs totalled $9.69 in September 2017 and $13.99 in September 2026 at Canadian scanner averages. Choose a province to compare its prices, or select an earlier price series to explore the published urban and national records back to 1914. In Commodity to shelf, choose any two of the ten provinces and a base month to see when Arabica and each province’s 340 g retail coffee price first rose or fell by the same percentage.
+Open a [province basket page](https://coolcode.ca/pantryprices/provinces/) to compare the same three packages with the previous year, then adjust the basket in the calculator. One 454 g butter, one 675 g white bread and a dozen eggs totalled $9.69 in September 2017 and $13.99 in September 2026 at Canadian scanner averages. Choose a province to compare its prices, or select an earlier price series to explore the published urban and national records back to 1914. In Commodity to shelf, choose any two of the ten provinces and a base month to see when Arabica and each province’s 340 g retail coffee price first rose or fell by the same percentage.
 <!-- /coolcode:guide -->
 
 ## What the prices cover
@@ -19,6 +19,8 @@ One 454 g butter, one 675 g white bread and a dozen eggs totalled $9.69 in Septe
 Between 1971 and 1994, only those two 1985 Year Book observations are included. Statistics Canada advises that the two monthly tables use different methods. Select one source per comparison. The overlap from January 2017 to February 2022 lets readers inspect both sets separately. Product specifications, outlets and brands can differ over time. The nominal basket totals describe what the published average prices imply for the chosen quantities. The CPI measures inflation.
 
 ## Comparing a basket
+
+The [province directory](https://coolcode.ca/pantryprices/provinces/) is rebuilt offline from the scanner edition after each successful refresh. Each province compares one 454 g butter, one 675 g white bread and one dozen eggs in the latest table month and the same month a year earlier. An unavailable price leaves its basket total unreported. The comparison link opens that province and those two dates in the calculator. Whitehorse and Yellowknife remain separate city series in the calculator.
 
 The first two historical sources use printed annual averages. For example, one pound of butter and five pounds of flour cost 53.6¢ in 1914 and 46.0¢ in 1935. The postwar items are first-grade creamery butter, white wrapped sliced bread, white all-purpose flour, fresh Grade A large eggs and granulated sugar. The monthly tables include 12 staples with the package sizes printed beside the quantity controls. A quantity of 0.25 means one quarter of the specified package.
 

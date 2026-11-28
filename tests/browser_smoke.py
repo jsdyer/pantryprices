@@ -32,6 +32,21 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/pantryprices/")
                 page.wait_for_function("document.querySelector('#edition').textContent.includes('UTC')")
                 page.wait_for_selector("#ingredients input")
+                page.get_by_role("link", name="See grocery basket prices by province").click()
+                page.get_by_role("link", name="Ontario", exact=True).click()
+                basket_row = page.locator("tfoot td")
+                first_total, second_total = basket_row.nth(0).inner_text(), basket_row.nth(1).inner_text()
+                page.set_viewport_size({"width": 390, "height": 844})
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.get_by_role("link", name="Adjust this Ontario basket").click()
+                dates = page.evaluate("Object.fromEntries(new URLSearchParams(location.search))")
+                page.wait_for_function("document.querySelector('#region').value === 'Ontario'")
+                assert page.locator("#first").input_value() == dates["from"]
+                assert page.locator("#second").input_value() == dates["to"]
+                assert page.locator("#facts strong").nth(0).inner_text() == first_total
+                assert page.locator("#facts strong").nth(1).inner_text() == second_total
+                page.set_viewport_size({"width": 1280, "height": 1000})
+                page.select_option("#region", "Canada")
                 page.select_option("#first", "2017-09")
                 assert "$9.69" in page.locator("#facts").inner_text()
                 page.select_option("#second", "2026-09")

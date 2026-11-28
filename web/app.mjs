@@ -82,13 +82,16 @@ try {
     let first = periods[0];
     if (monthly && !annual) {
       const latestMonth = periods.at(-1).slice(5);
-      first = periods.find((p) => p.endsWith("-" + latestMonth)) || first;
+      const priorYear = Number(periods.at(-1).slice(0, 4)) - 1;
+      const previous = priorYear + "-" + latestMonth;
+      first = seriesId === "scanner" && periods.includes(previous) ? previous :
+        periods.find((p) => p.endsWith("-" + latestMonth)) || first;
     }
     byId("first").value = first;
     byId("second").value = seriesId === "urban" ? "1935" : periods.at(-1);
   }
 
-  function configure(updateIngredients) {
+  function configure(updateIngredients, linkedBasket) {
     seriesId = byId("series").value;
     const series = tables[seriesId];
     monthly = series?.frequency === "monthly";
@@ -98,7 +101,9 @@ try {
         "region",
         regions.map((name) => [name, name]),
       );
-      byId("region").value = regions.includes("Canada") ? "Canada" : regions[0];
+      const requested = linkedBasket?.get("basketRegion");
+      byId("region").value = regions.includes(requested) ? requested :
+        regions.includes("Canada") ? "Canada" : regions[0];
       byId("frequency").value = "monthly";
     }
     const region = byId("region").value;
@@ -141,6 +146,12 @@ try {
     }
     const previous = [byId("first").value, byId("second").value];
     selectPeriods();
+    if (linkedBasket) {
+      for (const [index, key] of ["from", "to"].entries()) {
+        const requested = linkedBasket.get(key);
+        if (view.periods.includes(requested)) byId(["first", "second"][index]).value = requested;
+      }
+    }
     if (!updateIngredients) {
       for (const [index, id] of ["first", "second"].entries()) {
         const candidate = annual
@@ -347,7 +358,9 @@ try {
     render();
   };
   byId("csv").onclick = () => downloadCsv("pantry-prices-comparison.csv", csv);
-  configure(true);
+  const query = new URLSearchParams(location.search);
+  if (query.has("basketRegion")) byId("series").value = "scanner";
+  configure(true, query.has("basketRegion") ? query : null);
 } catch (error) {
   console.error(error);
   failed();
