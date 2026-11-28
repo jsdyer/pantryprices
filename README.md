@@ -3,7 +3,7 @@
 Price the same grocery basket at two dates using Canadian retail prices. Select a series, geography, period and package quantities. The current scanner table also compares that basket across available geographies. [Open Pantry Prices](https://coolcode.ca/pantryprices/)
 
 <!-- coolcode:guide -->
-Open a [province basket page](https://coolcode.ca/pantryprices/provinces/) to compare the same three packages with the previous year, then adjust the basket in the calculator. One 454 g butter, one 675 g white bread and a dozen eggs totalled $9.69 in September 2017 and $13.99 in September 2026 at Canadian scanner averages. Choose a province to compare its prices, or select an earlier price series to explore the published urban and national records back to 1914. In Commodity to shelf, choose any two of the ten provinces and a base month to see when Arabica and each province’s 340 g retail coffee price first rose or fell by the same percentage.
+Open a province basket page to compare the same three packages with the previous year, then adjust the basket in the calculator. One 454 g butter, one 675 g white bread and a dozen eggs totalled $9.69 in September 2017 and $13.99 in September 2026 at Canadian scanner averages. Choose a province to compare its prices, or select an earlier price series to explore the published urban and national records back to 1914. In Commodity to shelf, choose any two of the ten provinces and a base month to see when Arabica and each province’s 340 g retail coffee price first rose or fell by the same percentage.
 <!-- /coolcode:guide -->
 
 ## What the prices cover
