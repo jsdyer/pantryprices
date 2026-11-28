@@ -44,7 +44,8 @@ class BuildTests(unittest.TestCase):
         dist = self.root / "dist"
         urls = [node.text for node in ET.parse(dist / "sitemap.xml").iterfind(".//{*}loc")]
         base = "https://coolcode.ca/pantryprices/"
-        self.assertEqual(len(set(urls)), 12)
+        self.assertEqual(len(set(urls)), 11)
+        self.assertTrue(all(url.startswith(base + "provinces/") for url in urls))
         for url in urls:
             self.assertIn(f'rel="canonical" href="{url}"',
                           (dist / url.removeprefix(base) / "index.html").read_text())

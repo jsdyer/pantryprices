@@ -65,7 +65,7 @@ def publish_provinces(stage):
     months = (month_name(prior), month_name(current))
     national = total(basket_at(table["regions"]["Canada"], current))
     rows = []
-    urls = [BASE, BASE + "provinces/"]
+    urls = [BASE + "provinces/"]
     source = (f'<p>Adapted from <a href="{escape(table["source"], quote=True)}">Statistics Canada table 18-10-0245-01</a>. '
               f'Source retrieved <time datetime="{escape(edition["retrieved"])}">{escape(edition["retrieved"])}</time>. '
               f'<a href="{LICENCE}">Statistics Canada Open Licence</a>.</p>')
