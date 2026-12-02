@@ -84,6 +84,23 @@ def main():
                 download = capture.value
                 assert download.suggested_filename.endswith(".csv")
                 assert len(Path(download.path()).read_text().splitlines()) >= 2
+                page.get_by_role("link", name="Explore monthly grocery prices from 1940 to 1959").click()
+                page.get_by_role("link", name="See what changed in 1947").click()
+                assert "135.1¢" in page.locator("main").inner_text()
+                page.set_viewport_size({"width": 390, "height": 844})
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.get_by_role("link", name="Adjust the 1947 basket").click()
+                page.wait_for_function("document.querySelector('#series').value === 'urbanMonthly'")
+                assert page.locator("#first").input_value() == "1947-01"
+                assert page.locator("#second").input_value() == "1947-12"
+                assert "101.4¢" in page.locator("#facts").inner_text()
+                assert "135.1¢" in page.locator("#facts").inner_text()
+                assert "+23.2¢" in page.locator("#breakdown tbody tr").first.inner_text()
+                assert page.locator("#breakdown a").first.get_attribute("href").endswith("#page=23")
+                page.get_by_label("Butter (lb)").fill("2")
+                assert "+46.4¢" in page.locator("#breakdown tbody tr").first.inner_text()
+                assert "202.6¢" in page.locator("#facts").inner_text()
+                page.set_viewport_size({"width":1280,"height":1000})
                 page.select_option("#series","scanner")
                 page.select_option("#coffee-start", "2024-01")
                 page.select_option("#coffee-end", "2025-01")

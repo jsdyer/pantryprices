@@ -85,3 +85,14 @@ test("published Year Book matched basket and partial benchmarks stay distinguish
   assert.equal(basket(book.items, amounts, "1985").total, null);
   assert.equal(basket(book.items, { eggs: 1, skimmed: 1 }, "1985").total, 235);
 });
+
+test("monthly archive preserves package sizes, page references and tenth-cent prices", () => {
+  const monthly = prepareView(edition, "urbanMonthly", "Urban Canada", "monthly");
+  const quantities = { butter: 1, bread: 1, eggs: 1 };
+  assert.equal(monthly.periods.length, 240);
+  assert.deepEqual([monthly.items.butter.page, monthly.items.bread.page, monthly.items.eggs.page], [23, 52, 26]);
+  assert.equal(monthly.items.bread.unit, "lb");
+  assert.equal(basket(monthly.items, quantities, "1947-01").total.toFixed(1), "101.4");
+  assert.equal(basket(monthly.items, quantities, "1947-12").total.toFixed(1), "135.1");
+  assert.equal(basket(monthly.items, quantities, "1939-12").total, null);
+});

@@ -11,7 +11,7 @@ from urllib.request import build_opener, HTTPCookieProcessor, Request
 from source_io import ROOT, archives, publish
 from monthly import TABLES, download, read_table
 from coffee import collect, save_edition
-from print_prices import read_print_series
+from print_prices import read_print_series, read_urban_months
 
 
 class PublicationNotice(HTMLParser):
@@ -91,6 +91,7 @@ if __name__ == "__main__":
                       "survey": read_table("survey", download(TABLES["survey"][0]))}
     data["tables"]["print"] = read_print_series()
     data["tables"]["yearbook"] = read_print_series(yearbook=True)
+    data["tables"]["urbanMonthly"] = read_urban_months()
     data["count"] += sum(table["count"] for table in data["tables"].values())
     data["recentStart"] = data["tables"]["scanner"]["start"]
     data["recentEnd"] = data["tables"]["scanner"]["end"]

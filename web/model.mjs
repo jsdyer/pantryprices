@@ -27,7 +27,7 @@ export function prepareView(data, sourceId, region, frequency) {
       region: "Urban Canada",
       source: data.source,
       method:
-        "Published annual urban Canadian averages in cents per pound or dozen. Specifications and collection practices changed over this period.",
+        "Published annual comparable prices for urban Canada, in cents per pound or dozen. The bureau linked price changes to product specifications generally used in October 1952. City and store coverage changed over time.",
     };
   }
   const series = data.tables[sourceId];

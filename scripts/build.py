@@ -8,7 +8,8 @@ import shutil
 import tempfile
 from urllib.parse import urlsplit
 from coffee_dataset import export_coffee, price_summary
-from province_pages import publish_provinces
+from province_pages import BASE, publish_provinces, write_sitemap
+from historical_pages import publish_history
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -67,7 +68,8 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
-        publish_provinces(stage)
+        urls = [BASE, *publish_provinces(stage), *publish_history(stage)]
+        write_sitemap(stage, urls)
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

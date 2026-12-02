@@ -111,6 +111,10 @@ def publish_provinces(stage):
 The basket covers three staples. The calculator also offers other foods and separate city series for Whitehorse and Yellowknife.</p>
 <p class="actions"><a href="../#basket">Build your own basket</a> · <a href="https://coolcode.ca/basketmath/unit-price.html">Compare two packages by unit price</a></p>{source}</section>'''
     write_page(stage, "provinces/", "Grocery basket prices by province", summary, content)
+    return urls
+
+
+def write_sitemap(stage, urls):
     xml = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in urls:
         ET.SubElement(ET.SubElement(xml, "url"), "loc").text = url

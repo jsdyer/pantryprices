@@ -49,10 +49,10 @@ try {
   let seriesId, monthly, annual, presets;
 
   function sourceFor(item, period) {
-    if (seriesId === "urban")
+    if (seriesId === "urban" || seriesId === "urbanMonthly")
       return {
         label: "PDF page " + item.page,
-        url: data.source + "#page=" + item.page,
+        url: view.source + "#page=" + item.page,
       };
     if (seriesId === "yearbook")
       return {
@@ -164,7 +164,7 @@ try {
   }
 
   function render() {
-    const format = ["urban", "print"].includes(seriesId) ? cents : money;
+    const format = ["urban", "print", "urbanMonthly"].includes(seriesId) ? cents : money;
     const dates = [byId("first").value, byId("second").value];
     const quantities = Object.fromEntries(
       Object.entries(inputs).map(([k, input]) => [k, input.valueAsNumber || 0]),
@@ -228,6 +228,7 @@ try {
         "Quantity",
         ...dates.map((p) => periodLabel(p) + " unit price"),
         ...dates.map((p) => periodLabel(p) + " cost"),
+        "Change in item cost",
         "Source",
       ],
       a.lines.map((line, i) => {
@@ -237,6 +238,8 @@ try {
         sources.append(sourceLink(first.label, first.url));
         if (first.url !== second.url)
           sources.append(" · ", sourceLink(second.label, second.url));
+        const delta = line.costCents === null || b.lines[i].costCents === null
+          ? null : b.lines[i].costCents - line.costCents;
         return [
           line.label,
           line.quantity + " × " + line.unit,
@@ -244,6 +247,7 @@ try {
           format(b.lines[i].unitCents),
           format(line.costCents),
           format(b.lines[i].costCents),
+          (delta > 0 ? "+" : "") + format(delta),
           sources,
         ];
       }),
@@ -359,8 +363,10 @@ try {
   };
   byId("csv").onclick = () => downloadCsv("pantry-prices-comparison.csv", csv);
   const query = new URLSearchParams(location.search);
-  if (query.has("basketRegion")) byId("series").value = "scanner";
-  configure(true, query.has("basketRegion") ? query : null);
+  const requestedSeries = query.get("basketSeries");
+  if (requestedSeries === "urbanMonthly") byId("series").value = requestedSeries;
+  else if (query.has("basketRegion")) byId("series").value = "scanner";
+  configure(true, query);
 } catch (error) {
   console.error(error);
   failed();
