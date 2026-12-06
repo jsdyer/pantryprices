@@ -47,7 +47,7 @@ def write_page(stage, slug, title, summary, content):
     body = f'''<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Pantry Prices</title><meta name="description" content="{escape(summary, quote=True)}">
-<link rel="canonical" href="{url}"><link rel="stylesheet" href="{home}style.css">
+<link rel="canonical" href="{url}"><link rel="icon" type="image/svg+xml" href="{home}mark.svg"><link rel="stylesheet" href="{home}style.css">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body><header><div class="wrap"><nav aria-label="Navigation"><a href="{home}">Pantry Prices</a>
 <a href="https://coolcode.ca/">CoolCode.ca</a></nav><div class="mast"><h1>{escape(title)}</h1>

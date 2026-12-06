@@ -323,3 +323,21 @@ ul.sources li {
 .coffee-legend span:nth-child(3)::before { border-top: 3px dotted #584687; }
 #coffee .scroll table { min-width: 52rem; }
 .coffee-provinces caption { text-align: left; padding: .75rem 0; }
+
+h1::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: .25em;
+  vertical-align: -.15em;
+  background: url("./mark.svg") center / contain no-repeat;
+}
+:root { --ink:#762f29; --wash:#ffeed7; --page:#fffdf8; }
+nav { padding-block:.7rem; gap:.45rem 1rem; flex-wrap:wrap; }
+.mast { padding-block:.85rem; }
+.mast h1 { font-size:clamp(2rem,4.6vw,3.65rem); margin:.15rem 0 .45rem; }
+.mast p { max-width:68ch; font-size:1rem; }
+.mast .actions { margin-top:.5rem; font-size:.94rem; }
+#basket { padding-top:1rem; }
+#edition { border-bottom:2px dashed #cdb79b; }
