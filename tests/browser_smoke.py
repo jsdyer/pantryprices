@@ -143,10 +143,13 @@ def main():
                 page.click("#int-prev")
                 assert "2024-12" in page.url
                 page.click("#int-originals summary")
+                # Details dispatches toggle asynchronously, after the click resolves.
+                page.wait_for_selector("#int-source-table a")
                 assert "APU0000702111" in page.inner_text("#int-source-table")
                 assert "CZOH" in page.inner_text("#int-source-table")
                 assert "GBP 0." in page.inner_text("#int-source-table")
                 page.click("#int-history summary")
+                page.wait_for_selector("#int-months tbody tr")
                 assert page.locator("#int-months tbody tr").count() == 36
                 page.set_viewport_size({"width":320,"height":900})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
