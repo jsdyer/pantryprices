@@ -1,7 +1,7 @@
 {
   "id": "pantryprices",
   "title": "Pantry Prices",
-  "description": "Compare Canadian grocery baskets across time, from monthly bread, butter and egg prices in 1940–1959 to modern provincial groceries and coffee.",
+  "description": "Price a Canadian grocery basket across time. Compare nine staples with US and UK prices, or trace coffee from commodity markets to provincial shelves.",
   "category": "money",
   "tags": [
     "Canada",
@@ -11,7 +11,12 @@
     "historical groceries",
     "butter",
     "flour",
-    "coffee"
+    "coffee",
+    "international groceries",
+    "BLS",
+    "ONS",
+    "US",
+    "UK"
   ],
   "icon": "wallet",
   "url": "/pantryprices/",
@@ -20,7 +25,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Historical surveys and Statistics Canada scanner prices track groceries. World Bank and Bank of Canada monthly data put Arabica and provincial coffee prices on a common baseline.",
+    "detail": "Canadian surveys and scanner prices, World Bank and Bank of Canada coffee inputs, and historical US BLS and UK ONS grocery prices.",
     "cadence": "Twice monthly",
     "probes": [
       {
@@ -49,6 +54,16 @@
       {
         "label": "Coffee comparison months",
         "url": "https://coolcode.ca/pantryprices/data/coffee.json",
+        "path": [
+          "start"
+        ],
+        "end_path": [
+          "end"
+        ]
+      },
+      {
+        "label": "International comparison months",
+        "url": "https://coolcode.ca/pantryprices/data/international.json",
         "path": [
           "start"
         ],

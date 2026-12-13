@@ -4,14 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="{{DESCRIPTION}}" />
-    <title>Canadian Grocery Basket and Coffee Price History · CoolCode</title>
+    <title>Grocery Basket History in Canada, the US and the UK · CoolCode</title>
     <link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.mjs"></script>
     <script type="module" src="./coffee-ui.mjs"></script>
     <script type="application/ld+json">{{COFFEE_DATASET}}</script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/pantryprices/">
-</head>
+    <link rel="stylesheet" href="./international.css">
+    <script type="module" src="./international.mjs"></script>
+  </head>
   <body>
     <header>
       <div class="wrap">
@@ -22,13 +24,95 @@
         <div class="mast">
           <h1>{{TITLE}}</h1>
           <p>
-            How much did butter, bread and eggs cost in your province? Start with three staples, then change the dates and quantities to match your shopping list.
+            Price a Canadian shopping list across time or compare it with US and UK groceries. Choose your own dates and quantities.
           </p>
-          <p class="actions"><a href="provinces/">See grocery basket prices by province</a> <a href="#basket">Build your own basket</a> <a href="history/">Explore monthly grocery prices from 1940 to 1959</a></p>
+          <p class="actions" id="canadian-links"><a href="provinces/">See grocery basket prices by province</a> <a href="#basket">Build your own basket</a> <a href="history/">Explore monthly grocery prices from 1940 to 1959</a></p>
         </div>
       </div>
     </header>
     <main class="wrap">
+      <div class="basket-tabs" id="basket-tabs" role="group" aria-label="Basket comparison" hidden>
+        <button id="ca-tab" type="button" aria-pressed="true" aria-controls="canadian">Canada</button>
+        <button id="int-tab" type="button" aria-pressed="false" aria-controls="international">Canada, US &amp; UK</button>
+      </div>
+      <section id="international" aria-labelledby="international-title" hidden>
+        <h2 id="international-title">One grocery list, three countries</h2>
+        <p>Choose the same amount of each food everywhere. See how much each basket changed in its own currency and which groceries made the difference.</p>
+        <p id="int-status" role="status">Opening historical prices…</p>
+        <div id="int-tool" hidden>
+          <div class="actions" id="int-presets" role="group" aria-label="Example baskets"></div>
+          <p id="int-quick"><span id="int-preview"></span> <button type="button" id="int-jump">See price history ↓</button></p>
+          <div class="controls int-controls">
+            <label>Canadian source<select id="int-source"></select></label>
+            <label>Canadian area<select id="int-region"></select></label>
+            <label>First month<select id="int-first"></select></label>
+            <label>Last month<select id="int-last"></select></label>
+          </div>
+          <fieldset>
+            <legend>Your basket</legend>
+            <p class="int-note">Use zero to leave out an item. Enter whole grams or eggs, and decimal kilograms or litres. Each total uses a share of the original package price.</p>
+            <div id="int-amounts"></div>
+          </fieldset>
+          <div class="actions int-sharing">
+            <button id="int-clear" type="button">Clear basket</button>
+            <button id="int-copy" type="button">Copy link</button>
+            <a id="int-link">Link to this basket</a>
+            <span role="status" id="int-copy-status"></span>
+          </div>
+          <p id="int-sample" class="int-note"></p>
+          <p id="int-warning" class="feature" role="status" hidden></p>
+          <button id="int-complete" hidden type="button">Use months with complete prices</button>
+          <div id="int-results" hidden>
+            <div id="int-experiment" class="actions">
+              <label>What if you left out<select id="int-omit"></select></label>
+              <span class="int-note">See how the percentage change would differ without this item. The chart keeps the full basket.</span>
+            </div>
+            <div id="int-summary" aria-live="polite"></div>
+            <p class="int-note">CAD, USD and GBP are local amounts with no currency conversion or inflation adjustment. Compare percentage changes. These baskets cannot rank affordability.</p>
+            <h3 tabindex="-1" id="int-plot-title">How the basket changed</h3>
+            <p id="int-plot-label"></p>
+            <div id="int-legend"></div>
+            <svg id="int-plot" role="img" aria-labelledby="int-plot-title int-plot-label"></svg>
+            <p id="int-gaps" class="int-note"></p>
+            <label for="int-slider">Explore a month</label>
+            <div class="int-scrub">
+              <button type="button" id="int-prev" aria-label="Previous month">−</button>
+              <input type="range" id="int-slider" min="0" step="1">
+              <button type="button" id="int-next" aria-label="Next month">+</button>
+            </div>
+            <div class="actions int-receipt">
+              <h3 id="int-selected"></h3>
+              <button type="button" id="int-back">First month</button>
+              <button type="button" id="int-forward">Last month</button>
+            </div>
+            <div id="int-readout" aria-live="polite"></div>
+            <div class="scroll" tabindex="0" role="region" aria-label="Cost by product and country">
+              <table id="int-lines" aria-labelledby="int-selected"></table>
+            </div>
+            <p class="int-note">Each row gives the estimated price for your quantity. Totals use unrounded costs. A missing price leaves the entire local total blank for that month.</p>
+            <details id="int-originals">
+              <summary>Check package prices and original series for this month</summary>
+              <div class="scroll" tabindex="0" role="region" aria-label="Original package definitions and prices">
+                <table id="int-source-table"></table>
+              </div>
+            </details>
+            <details id="int-history">
+              <summary>Monthly totals and changes for the full period</summary>
+              <div class="scroll" tabindex="0" role="region" aria-label="Monthly totals and changes">
+                <table id="int-months"></table>
+              </div>
+            </details>
+            <button type="button" id="int-csv">Download basket history (CSV)</button>
+          </div>
+        </div>
+        <h3 id="int-sources">Which prices match?</h3>
+        <p id="int-retrieved"></p>
+        <p>Canada’s <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000201">retail survey</a> and <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501">scanner table</a> use different methods. Choose one series for the entire comparison. The US series uses <a href="https://www.bls.gov/cpi/factsheets/average-prices.htm">Bureau of Labor Statistics city averages</a>. UK figures are ONS <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceindices">MM23 retail price averages</a>. These selected UK series end in January 2025.</p>
+        <p>Quantities match by weight, volume or egg count. Brands, grades, milk fat, flour types and outlets differ. US pounds are 453.59237 g, a US gallon is 3.785411784 L and a UK pint is 0.56826125 L. UK pence are divided by 100. Percentage change compares each country with its own first month. The largest contributor is the item with the biggest absolute cost change.</p>
+        <p>Adapted from Statistics Canada tables 18-10-0002-01 and 18-10-0245-01, reference periods shown. This does not constitute an endorsement by Statistics Canada of this product. <a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Statistics Canada Open Licence</a>. US Bureau of Labor Statistics, Average Price Data. Contains UK public sector information from the Office for National Statistics licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+        <p>Calculations use files on this site. Only the public comparison settings and quantities go into the share link. <a href="./data/international.json">International edition and source hashes</a> · <a href="{{SOURCE_URL}}#international-baskets">Method and refresh notes</a>.</p>
+      </section>
+      <div id="canadian">
       <p id="edition" role="status">Loading the published records…</p>
       <section id="basket">
         <h2>Price a basket</h2>
@@ -155,6 +239,7 @@
           </ul>
         </details>
       </section>
+      </div>
     </main>
     <footer id="sources" class="wrap">
       <h2>Sources &amp; method</h2>
