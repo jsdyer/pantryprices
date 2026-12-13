@@ -1,11 +1,11 @@
 import {byId as $,element as el,sourceLink,table,choices,downloadCsv} from './ui.mjs';
-import {currency,presets,regions,coverage,loadState,fraction,quantity,permalink,
+import {displayedAmount,currency,presets,regions,coverage,loadState,fraction,quantity,permalink,
         comparison,compatibleMonths,exportRows,excluding} from './international-model.mjs';
 
 const colours = ['#762f29','#106657','#56428b'];
 const dateFormat = new Intl.DateTimeFormat('en-CA',{month:'short',year:'numeric',timeZone:'UTC'});
 const month = d => dateFormat.format(new Date(d+'-01T00:00Z'));
-const money = (value,id,places=2) => value==null?'Missing':currency[id]+' '+value.toFixed(places);
+const money = (value,id,places=2) => value==null?'Missing':currency[id]+' '+displayedAmount(value,places);
 const percent = value => value==null?'Unavailable':(value>0?'+':'')+value.toFixed(1)+'%';
 let data,edition,c,state,result,graph,domestic=location.pathname;
 

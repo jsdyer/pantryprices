@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {bill,coverage,comparison,compatibleMonths,excluding,exportRows,
+import {displayedAmount,bill,coverage,comparison,compatibleMonths,excluding,exportRows,
         loadState,permalink,presets,quantity,quote,regions} from '../web/international-model.mjs';
 
 const read=name=>JSON.parse(readFileSync(new URL('../web/data/'+name+'.json',import.meta.url)));
@@ -75,4 +75,13 @@ test('exports include package rates in pounds sterling, dollars and relevant sou
  assert.ok(rows.some(r=>r.currency==='GBP' && r.series_id==='J428' && r.package_price===3.31 && r.attribution.includes('Open Government Licence')));
  assert.ok(rows.some(r=>r.currency==='USD' && r.source_url.endsWith('APU0000702111')));
  assert.ok(rows.some(r=>r.currency==='CAD' && r.series_id.startsWith('v') && r.attribution.includes('Statistics Canada')));
+});
+
+test('half-cent display rounds up without rounding item quantities or early totals',()=>{
+ const state=loadState(new URLSearchParams('try=staples'),edition,data);
+ const amount=bill(survey,state.amounts,'1995-01','ca').total;
+ assert.equal(amount,5.175);
+ assert.equal(displayedAmount(amount),'5.18');
+ assert.equal(displayedAmount(amount,3),'5.175');
+ assert.equal(displayedAmount(5.174999),'5.17');
 });

@@ -1,4 +1,11 @@
 // Expenditure is calculated at the published package rate, in local major units.
+// Currency amounts are non-negative. Correct floating point noise at half a cent
+// only at display time, keeping index and line-item calculations unrounded.
+export function displayedAmount(value,places=2) {
+  const scale=10**places;
+  const rounded=Math.round((value+Number.EPSILON*Math.max(1,value)*4)*scale);
+  return (rounded/scale).toFixed(places);
+}
 export const markets = ['ca','us','uk'];
 export const currency = {ca:'CAD', us:'USD', uk:'GBP'};
 export const presets = {
