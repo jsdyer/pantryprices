@@ -4,7 +4,16 @@ Price the same grocery basket at two dates using Canadian retail prices. Select 
 
 <!-- coolcode:guide -->
 Price a Canadian basket by province or choose the monthly 1940–1959 series to see how bread, butter and eggs changed during the year. In Canada, US & UK, try Breakfast and see what happens to each percentage change when you leave out eggs. Back to 1995 switches to the earlier national survey. Select a month on the chart to check each package price and source. Commodity to shelf compares the Arabica benchmark with two provinces.
+Open a 1935 Year Book basket as a printable receipt in Yesterday’s Groceries. For monthly scanner prices, open a package’s price history in Price Atlas for the selected area and months.
 <!-- /coolcode:guide -->
+
+### Follow a basket or a package
+
+The historical receipt link appears for complete, shared packages with 1–99 whole units per product. Both dates and the quantities travel in the URL fragment. Monthly survey prices match by Statistics Canada vector. The two annual urban tables share the Corner grocer collection, while the ten matched Year Book packages use their own identifiers. A receipt arriving from Yesterday’s Groceries must fit one complete table. A mismatched link displays a warning and the starting basket.
+
+A monthly scanner package with prices at both endpoints links to Price Atlas. Its product key is the national vector for that exact package. The area identifies the corresponding regional series. The URL supplies the public identifier, geography and months only. If the comparison runs backwards the chart opens in calendar order with the second month selected.
+
+Keep the package keys and area names in `web/connections.mjs` aligned with both destination tools. Run `node --test tests/connections.test.mjs` after a change.
 
 ## What the prices cover
 

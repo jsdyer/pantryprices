@@ -1,3 +1,4 @@
+import { atlasPackage, receiptLink, readReceipt } from "./connections.mjs";
 import {
   byId,
   choices,
@@ -178,6 +179,9 @@ try {
       "regional",
     ])
       byId(id).replaceChildren();
+    const action = byId("receipt-action");
+    action.hidden = true;
+    action.replaceChildren();
     byId("csv").disabled = true;
     csv = [];
     if (
@@ -221,6 +225,11 @@ try {
       : "The same quantities are priced in nominal Canadian dollars for " +
         view.region +
         ".";
+    const receipt = receiptLink(seriesId, view, dates, quantities);
+    if (receipt) {
+      action.hidden = false;
+      action.append(sourceLink("Open a printable receipt in Yesterday’s Groceries →", receipt));
+    }
     table(
       "breakdown",
       [
@@ -238,10 +247,20 @@ try {
         sources.append(sourceLink(first.label, first.url));
         if (first.url !== second.url)
           sources.append(" · ", sourceLink(second.label, second.url));
+        let label = line.label;
+        if (seriesId === "scanner" && !annual) {
+          const atlas = atlasPackage(tables.scanner, view.region, line.key, dates);
+          if (atlas) {
+            const link = sourceLink("Price history →", atlas);
+            link.setAttribute("aria-label", line.label + " price history in Price Atlas");
+            label = element("div", line.label);
+            label.append(element("br"), link);
+          }
+        }
         const delta = line.costCents === null || b.lines[i].costCents === null
           ? null : b.lines[i].costCents - line.costCents;
         return [
-          line.label,
+          label,
           line.quantity + " × " + line.unit,
           format(line.unitCents),
           format(b.lines[i].unitCents),
@@ -366,7 +385,21 @@ try {
   const requestedSeries = query.get("basketSeries");
   if (requestedSeries === "urbanMonthly") byId("series").value = requestedSeries;
   else if (query.has("basketRegion")) byId("series").value = "scanner";
-  configure(true, query);
+  const receipt = readReceipt(location.hash, data);
+  if (receipt) {
+    byId("series").value = receipt.series;
+    configure(true, new URLSearchParams({from: receipt.dates[0], to: receipt.dates[1]}));
+    for (const [key, input] of Object.entries(inputs))
+      input.value = receipt.amounts.get(key) || 0;
+    render();
+    byId("facts").scrollIntoView({block:"center"});
+  } else {
+    configure(true, query);
+    if (new URLSearchParams(location.hash.slice(1)).has("receipt")) {
+      const notice = element("p", "This receipt could not be matched in full. Showing the starting basket.");
+      byId("basket").prepend(notice);
+    }
+  }
 } catch (error) {
   console.error(error);
   failed();

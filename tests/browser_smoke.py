@@ -52,6 +52,7 @@ def main():
                 page.select_option("#second", "2026-09")
                 assert "$13.99" in page.locator("#facts").inner_text()
                 assert "Nova Scotia" in page.locator("#regional").inner_text()
+                assert page.locator('#breakdown a[href*="priceatlas/"]').count() == 3
                 page.select_option("#region", "Nova Scotia")
                 assert "$14.68" in page.locator("#facts").inner_text()
                 page.select_option("#region", "Yellowknife, Northwest Territories")
@@ -66,7 +67,9 @@ def main():
                 page.select_option("#series", "yearbook")
                 assert "$3.15" in page.locator("#facts").inner_text()
                 assert "$55.04" in page.locator("#facts").inner_text()
+                assert page.locator("#receipt-action a").is_visible()
                 page.select_option("#second", "1985")
+                assert page.locator("#receipt-action").is_hidden()
                 assert "Unreported" in page.locator("#facts").inner_text()
                 page.select_option("#series", "urban")
                 assert "53.6¢" in page.locator("#facts").inner_text()
