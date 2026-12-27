@@ -7,7 +7,9 @@ header:has(#till:not([hidden])):has(#canadian-links:not([hidden])) {
   & h1 {grid-area:1/1; font-size:clamp(1.5rem,4.5vw,2.4rem); font-weight:bold; margin:0}
   & nav {grid-area:1/2; justify-content:flex-end; border:0; padding:0; font-size:.9rem}
   & #till-skip {display:inline}
-  & .mast {grid-column:1/-1; min-width:0; padding:.8rem 0 0}
+  /* The hub can insert a full-width Explore notice after the heading. */
+  & cc-notice {grid-column:1/-1; order:1}
+  & .mast {grid-area:2/1/3/-1; min-width:0; padding:.8rem 0 0}
   & .mast > p:not(.actions) {display:none}
   & #canadian-links {justify-content:space-between; max-width:none; margin-top:1rem}
 }

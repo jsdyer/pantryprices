@@ -38,6 +38,16 @@ def main():
                 assert page.locator("#till-price").inner_text() == "6.7¢"
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert page.locator("#till-picks").evaluate("el => el.getBoundingClientRect().bottom") <= 513
+                # Mimic optional hub inserts without fetching the network script.
+                page.evaluate("""() => {
+                    const card = document.createElement('cc-notice');
+                    card.style.height = '180px';
+                    document.querySelector('h1').after(card);
+                    const fact = document.createElement('cc-discovery');
+                    fact.style.height = '180px';
+                    document.querySelector('[data-coolcode-header]').append(fact);
+                }""")
+                assert page.locator("#till-picks").evaluate("el => el.getBoundingClientRect().bottom") <= 513
                 page.click("#till-picks button:last-child")
                 assert page.url.endswith("#till=bread&view=answer")
                 assert page.inner_text("#till-count") == "81 months"
