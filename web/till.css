@@ -1,0 +1,180 @@
+/* A compact shop sign above the existing basket tools. */
+#till-skip, body:has(#int-tab[aria-pressed=true]) #till {display:none}
+header:has(#till:not([hidden])):has(#canadian-links:not([hidden])) {
+  background:#fff7e6;
+  border-color:#dca878;
+  & .wrap {display:grid; grid-template-columns:auto 1fr; align-items:center; padding-block:.75rem}
+  & h1 {grid-area:1/1; font-size:clamp(1.5rem,4.5vw,2.4rem); font-weight:bold; margin:0}
+  & nav {grid-area:1/2; justify-content:flex-end; border:0; padding:0; font-size:.9rem}
+  & #till-skip {display:inline}
+  & .mast {grid-column:1/-1; min-width:0; padding:.8rem 0 0}
+  & .mast > p:not(.actions) {display:none}
+  & #canadian-links {justify-content:space-between; max-width:none; margin-top:1rem}
+}
+#till {
+  --green:#164e43;
+  --red:#a23525;
+  --paper:#fffcf1;
+  display:grid;
+  grid-template-columns:1.12fr 1fr;
+  position:relative;
+  border:2px solid var(--ink);
+  padding-top:1rem;
+  background:#e2f0df;
+  color:var(--green);
+  box-shadow:0 4px #dcb47c;
+  border-radius:.8rem;
+  line-height:1.22;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+  isolation:isolate;
+}
+#till::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:1.55rem;
+  border-radius:.65rem .65rem 0 0;
+  z-index:1;
+  background:repeating-linear-gradient(to right,var(--red) 0 26px,#ffdf9e 26px 52px);
+  mask:linear-gradient(black 0 0) 0 0 / 100% calc(100% - 8px) no-repeat,
+       radial-gradient(ellipse 13px 9px at 50% 0,#000 98%,transparent) 0 100%/26px 9px repeat-x;
+}
+#till button, #till select {
+  background:var(--paper);
+  border:1.5px solid currentColor;
+  min-width:0;
+  padding:.45rem .3rem;
+  min-height:2.7rem;
+  border-radius:.55rem;
+  font-weight:bold;
+  box-shadow:0 2px currentColor;
+  cursor:pointer;
+  color:var(--green);
+  font-size:1rem;
+}
+#till button:disabled {opacity:.45;cursor:default}
+#till button:enabled:hover:not([aria-pressed=true]), #till select:hover {background:#ffe099}
+#till button:enabled:active {transform:translateY(2px); box-shadow:none}
+#till button[aria-pressed=true], #till #till-again {color:white; background:var(--green);border-color:#15362b;box-shadow:0 2px #15362b}
+#till #till-again:hover {background:#0c3a32}
+.shop-counter,.till-receipt {min-width:0; padding:1.7rem clamp(1.2rem,3.2vw,2.5rem) 1.2rem}
+.groceries,.till-date,#till-picks,.till-actions {display:grid; gap:.55rem; grid-template-columns:repeat(3,1fr)}
+.till-display {display:flex;align-items:center;justify-content:space-evenly; padding:.4rem 0}
+#till-art {width:48%; height:auto; max-width:14rem}
+.price-box {
+  width:51%;
+  background:#144338;
+  color:#fff9df;
+  box-shadow:inset 0 0 0 3px #fcc66a,inset 0 0 0 5px #286153,0 4px #184339;
+  border:2px solid #154036;
+  border-radius:1.25rem;
+  position:relative;
+  padding:.85rem .7rem;
+}
+.price-box::before,.price-box::after {
+  content:""; position:absolute; left:.65rem; top:50%; width:.38rem;height:.38rem;
+  background:#ffc254; box-shadow:0 2px #583f19; border-radius:50%;
+}
+.price-box::after {left:auto;right:.65rem}
+#till-unit {font-size:clamp(.86rem,1.8vw,1.15rem);font-weight:650}
+#till-price {display:block; color:#ffde91; font:bold clamp(2rem,5.5vw,4.2rem)/1 Georgia,serif; letter-spacing:-.055em;text-shadow:0 3px #112e2b}
+.till-date {grid-template-columns:3rem 1fr 1fr 3rem}
+#till .till-date button {font-size:1.3rem}
+#till select {text-align:center}
+.till-chart {
+  position:relative;
+  height:4.7rem;
+  margin:1rem .5rem .35rem;
+  background:repeating-linear-gradient(to top,#18695822 0 1px,transparent 1px 25%);
+}
+.till-chart svg {height:100%; width:100%; display:block}
+#till-cursor {position:absolute; top:0; bottom:0; width:2px; background:var(--red); transform:translateX(-1px)}
+#till-cursor::before {
+  content:""; position:absolute; top:var(--dot); height:.9rem; width:.9rem;
+  transform:translate(-50%,-50%); background:var(--red); border:2px solid white; border-radius:50%;
+  box-shadow:0 0 0 1px var(--red);
+}
+#till-range {position:absolute; inset:0 -.5rem; height:100%; width:calc(100% + 1rem); opacity:0; cursor:ew-resize; margin:0; padding:0; border:0}
+.till-chart:focus-within {outline:3px solid #ac5800;outline-offset:5px}
+.till-scale {display:flex; justify-content:space-between; font-size:.86rem; font-weight:650}
+.till-receipt {
+  border-left:2px dashed #cbb092; border-radius:0 .7rem .7rem 0;
+  background:var(--paper);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  color:var(--ink);
+  gap:1rem;
+}
+.ticket-header {border-bottom:1px dashed #c89d7d; padding:.45rem 0 1rem; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; font-weight:800}
+.ticket-header span {margin-inline:.5rem; color:var(--red)}
+#till h2 {font-size:clamp(1.65rem,3.5vw,2.65rem); font-weight:bold; line-height:1.05}
+#till-start, #till-run {margin:.65rem auto .95rem; font-weight:550; max-width:19em; text-wrap:balance; line-height:1.4; color:#46342b}
+#till-picks button {background:#ffedcc; color:var(--ink); font-size:.94rem; padding:.7rem 0}
+#till-picks strong {display:block; font:bold 2.1rem/1 Georgia,serif;margin-bottom:.2rem}
+.till-footer {border-top:1px dashed #c89d7d; padding-top:1rem; font-size:.84rem}
+.till-footer a {display:block; padding:.15rem 0}
+#till-basket {font-weight:bold;color:var(--green);font-size:.94rem;margin-bottom:.25rem}
+#till-mark {color:var(--red);font-weight:750; font-size:1rem}
+#till #till-count {color:var(--green);font-size:clamp(2.5rem,5vw,4.35rem)}
+#till-result:focus {outline-offset:4px}
+.till-change {display:flex;gap:.6rem;justify-content:center; align-items:center; font-weight:bold; font-size:1.1rem}
+#till-delta {background:#ffdf9e; border:1px solid; padding:.15rem .5rem; border-radius:.35rem; transform:rotate(-3deg)}
+.till-actions {grid-template-columns:repeat(2,1fr);margin-top:1.1rem;align-items:center}
+@media(max-width:850px) {
+  header:has(#till:not([hidden])):has(#canadian-links:not([hidden])) {
+    & nav {display:contents}
+    & nav a {grid-row:3; margin-top:.75rem; font-size:.9rem}
+    & nav a[href="#sources"] {justify-self:end}
+    & nav #till-skip {grid-area:1/2; justify-self:end; margin:0}
+    & nav a:first-child {grid-row:4}
+  }
+  #canadian-links {font-size:.88rem}
+}
+@media(max-width:730px) {
+  header:has(#till:not([hidden])):has(#canadian-links:not([hidden])) {
+    & .wrap {padding:.55rem clamp(.5rem,3vw,1.15rem);max-width:32rem}
+    & .mast {padding-top:.55rem}
+    & nav {font-size:.82rem}
+    & #canadian-links {display:grid;gap:.4rem}
+  }
+  #till {display:flex;flex-direction:column;padding-top:.8rem}
+  #till::before {height:1rem}
+  .shop-counter,.till-receipt {padding:.9rem}
+  .shop-counter {padding-bottom:.55rem}
+  .till-receipt {border-radius:0 0 .7rem .7rem;border:0;border-top:2px dashed #cbb092;gap:.55rem; padding-top:.65rem}
+  #till-art {max-width:9rem}
+  .till-display {padding:.1rem 0}
+  .price-box {width:47%;padding:.65rem .4rem}
+  #till-price {font-size:clamp(2.05rem,10vw,2.8rem)}
+  #till-unit {font-size:.86rem}
+  .price-box::before {left:.45rem}
+  .price-box::after {right:.45rem}
+  .groceries,.till-date,#till-picks,.till-actions {gap:.4rem}
+  .till-date {grid-template-columns:2.6rem 1fr 1fr 2.6rem}
+  .till-chart {height:3rem;margin:.65rem .5rem .2rem}
+  .till-scale {font-size:.78rem}
+  .ticket-header {border:0; padding:0;font-size:.72rem;letter-spacing:.07em}
+  #till h2 {font-size:clamp(1.4rem,6.3vw,1.85rem)}
+  #till-start,#till-run {margin:.3rem auto .55rem;font-size:.93rem}
+  #till-picks button {padding:.35rem 0; font-size:.84rem}
+  #till-picks strong {font-size:1.65rem}
+  .till-footer {margin-top:.25rem;padding-top:.5rem}
+  #till-basket {font-size:.88rem}
+  #till #till-count {font-size:2.4rem}
+  .till-actions {margin-top:.7rem}
+  #till .till-actions button {font-size:.93rem}
+}
+@media(max-width:430px) {
+  header:has(#till:not([hidden])):has(#canadian-links:not([hidden])) nav a {font-size:.81rem}
+  .till-chart {margin-top:.55rem}
+  .till-receipt {gap:.4rem}
+  .till-footer {margin-top:.15rem}
+  .shop-counter {padding-top:.75rem}
+  #till-start {font-size:.88rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #till-play:not([hidden]),#till-result:not([hidden]) {animation:receipt .25s ease-out}
+  @keyframes receipt {from {opacity:.2; transform:translateY(-.35rem)}}
+}

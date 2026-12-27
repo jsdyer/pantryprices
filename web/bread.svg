@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 150">
+ <defs>
+  <linearGradient id="crust" x2=".25" y2="1">
+   <stop stop-color="#ffd774"/><stop offset=".33" stop-color="#f1a640"/>
+   <stop offset=".74" stop-color="#c06b2b"/><stop offset="1" stop-color="#904422"/>
+  </linearGradient>
+  <pattern id="crumbs" width="13" height="15" patternUnits="userSpaceOnUse">
+   <circle cx="3" cy="4" r="1.5" fill="#dd9e50"/><circle cx="10" cy="11" r="1" fill="#dc9040"/>
+  </pattern>
+ </defs>
+ <ellipse cx="109" cy="127" rx="91" ry="10" fill="#145044" opacity=".15"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 67l11 3m-6-23 13 9m3-25 8 14m150-32-3 11m19 0-9 8" stroke="#bb4930" stroke-width="4"/>
+  <g transform="rotate(-6 110 85)" stroke="#623319" stroke-width="3.5">
+   <path fill="url(#crust)" d="M30 90C27 68 32 55 53 47L130 24C180 9 209 40 193 73L189 99Q188 107 176 109L108 128H45Z"/>
+   <path fill="#8f431b" stroke="none" d="M92 117L185 97Q190 104 176 107L106 126Z"/>
+   <path fill="none" stroke="#8f431b" d="M119 96L185 77M132 100L165 91"/>
+   <path fill="#fff0b0" stroke="#a95622" stroke-width="2" d="M68 45q46-26 63 19l-12 5Q102 37 68 45ZM99 36q37-24 62 17l-13 5Q130 28 99 36ZM127 28q35-17 56 14l-12 5Q153 22 127 28Z"/>
+   <path fill="#eaa047" d="M32 94C14 61 39 44 71 44C109 44 131 75 113 97L113 119Q113 129 103 129H45Q32 129 32 117Z"/>
+   <path fill="#ffefb8" stroke="#9a521e" stroke-width="2" d="M40 92C25 67 44 53 72 53C98 53 117 74 105 93V116Q105 121 98 121H47Q40 121 40 115Z"/>
+   <path fill="url(#crumbs)" stroke="none" d="M42 92C26 66 44 55 72 55C96 55 115 74 103 92V115Q103 119 98 119H47Q42 119 42 114Z"/>
+   <path fill="none" stroke="#fff9dd" stroke-width="5" d="M45 75Q50 60 72 61"/>
+   <path stroke="#ca8840" fill="none" d="M54 91l3 2m31 15l1-2M80 76v3"/>
+  </g>
+  <path fill="#efad4d" stroke="#763617" stroke-width="2" d="M137 126l6-5 5 6-9 2zm16-2 2-5 4 3-2 3z"/>
+ </g>
+</svg>

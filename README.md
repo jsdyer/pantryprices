@@ -3,9 +3,17 @@
 Price the same grocery basket at two dates using Canadian retail prices. Select a series, geography, period and package quantities. The current scanner table also compares that basket across available geographies. [Open Pantry Prices](https://coolcode.ca/pantryprices/)
 
 <!-- coolcode:guide -->
-Price a Canadian basket by province or choose the monthly 1940–1959 series to see how bread, butter and eggs changed during the year. In Canada, US & UK, try Breakfast and see what happens to each percentage change when you leave out eggs. Back to 1995 switches to the earlier national survey. Select a month on the chart to check each package price and source. Commodity to shelf compares the Arabica benchmark with two provinces.
+Guess how many months bread stayed at 6.7¢ a pound. Pick eggs or butter for another round, drag along the chart to ring up a month from 1940 to 1959, or open the basket to compare adjacent months. In Canada, US & UK, try Breakfast and see what happens to each percentage change when you leave out eggs. Back to 1995 switches to the earlier national survey. Select a month on the chart to check each package price and source. Commodity to shelf compares the Arabica benchmark with two provinces.
 Open a 1935 Year Book basket as a printable receipt in Yesterday’s Groceries. For monthly scanner prices, open a package’s price history in Price Atlas for the selected area and months.
 <!-- /coolcode:guide -->
+
+### Try the grocery till
+
+[Play the bread round](https://coolcode.ca/pantryprices/#till=bread&view=play) or [open its answer](https://coolcode.ca/pantryprices/#till=bread&view=answer). The chart uses all 240 monthly urban Canadian averages for the selected item, in Canadian cents per pound of bread or butter or per dozen eggs. Each chart starts at zero and scales to that item's peak. These are historical prices without an inflation adjustment.
+
+The till counts consecutive months with the same published price, including the starting month. The answer jumps to the first different price and shows its percentage change from the previous month. Bread averaged 6.7¢ per pound from January 1941 through September 1947, then 9.0¢ in October. See [the original price table on PDF page 52](https://publications.gc.ca/collections/collection_2017/statcan/CS62-514-1960-eng.pdf#page=52). A steady average at the printed precision does not mean that every shop charged the same price.
+
+The basket link compares the selected and previous months for all three items. January 1940 pairs with February. The URL fragment stores only the product, view and optional month. Guesses stay in the browser. Copy link shares the answer at the month the price changed. Existing comparison and receipt links go straight to their usual tools.
 
 ### Follow a basket or a package
 

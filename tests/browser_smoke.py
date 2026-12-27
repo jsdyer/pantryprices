@@ -27,11 +27,50 @@ def main():
             with sync_playwright() as p:
                 browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_BIN"))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
+                page.route("**/tool-metrics.js", lambda route: route.abort())
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/pantryprices/")
                 page.wait_for_function("document.querySelector('#edition').textContent.includes('UTC')")
                 page.wait_for_selector("#ingredients input")
+                root = page.url
+                page.set_viewport_size({"width": 320, "height": 568})
+                assert page.locator("#till-price").inner_text() == "6.7¢"
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                assert page.locator("#till-picks").evaluate("el => el.getBoundingClientRect().bottom") <= 513
+                page.click("#till-picks button:last-child")
+                assert page.url.endswith("#till=bread&view=answer")
+                assert page.inner_text("#till-count") == "81 months"
+                assert page.inner_text("#till-price") == "9.0¢"
+                assert page.inner_text("#till-delta") == "+34.3%"
+                assert page.get_attribute("#till-source", "href").endswith("#page=52")
+                page.reload()
+                page.wait_for_selector("#till-result")
+                page.click("#till-basket")
+                page.wait_for_function("document.querySelector('#first').value === '1947-09'")
+                assert page.input_value("#second") == "1947-10"
+                assert page.is_hidden("#till")
+                page.goto(root + "#till=bread&view=play")
+                page.click("#till-picks button:first-child")
+                assert "guessed 8" in page.inner_text("#till-mark")
+                page.click("#till-again")
+                assert "Eggs" in page.inner_text("#till-unit")
+                page.click("#till-picks button:first-child")
+                assert page.inner_text("#till-count") == "2 months"
+                page.click("#till-again")
+                page.click("#till-picks button:nth-child(2)")
+                assert page.inner_text("#till-count") == "8 months"
+                page.select_option("#till-year", "1959")
+                page.select_option("#till-month", "12")
+                assert page.is_disabled("#till-next")
+                page.press("#till-range", "Home")
+                assert page.is_disabled("#till-prev")
+                page.click("#till-next")
+                assert page.input_value("#till-month") == "02"
+                page.reload()
+                page.wait_for_selector("#till-result")
+                assert page.input_value("#till-month") == "02"
+                page.set_viewport_size({"width": 1280, "height": 1000})
                 page.get_by_role("link", name="See grocery basket prices by province").click()
                 page.get_by_role("link", name="Ontario", exact=True).click()
                 basket_row = page.locator("tfoot td")

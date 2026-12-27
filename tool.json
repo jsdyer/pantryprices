@@ -1,7 +1,7 @@
 {
   "id": "pantryprices",
   "title": "Pantry Prices",
-  "description": "Price a Canadian grocery basket across time. Compare nine staples with US and UK prices, or trace coffee from commodity markets to provincial shelves.",
+  "description": "Guess how long bread stayed at 6.7¢ a pound. Scrub through 20 years of Canadian prices, compare grocery baskets or trace coffee from market to shelf.",
   "category": "money",
   "tags": [
     "Canada",
@@ -9,6 +9,9 @@
     "prices",
     "Statistics Canada",
     "historical groceries",
+    "grocery quiz",
+    "bread",
+    "eggs",
     "butter",
     "flour",
     "coffee",

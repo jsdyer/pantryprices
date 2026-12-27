@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 150">
+ <ellipse cx="106" cy="127" rx="91" ry="10" fill="#145044" opacity=".15"/>
+ <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M13 57l11 3m-6-23 13 9m3-25 8 14m138-14-3 11m19 0-9 8" stroke="#bb4930" stroke-width="4"/>
+  <g transform="rotate(-5 108 85)" stroke="#64331a" stroke-width="3.5">
+   <path d="M8 110l53-27 132 2 13 25-51 21L42 123Z" fill="#fff7dd"/>
+   <path d="M190 99l-48 17H25V63l46-27h119z" fill="#ffd060"/>
+   <path d="M25 63l46-27h119l-48 27Z" fill="#ffe99d"/>
+   <path d="M142 116V63l48-27V99Z" fill="#eeac32"/>
+   <path d="M35 70h90M35 79v12" fill="none" stroke="#fff3ba" stroke-width="5"/>
+   <path d="M46 115V62l46-26h68l-45 27v52Z" fill="#fff5d7" stroke-width="2.5"/>
+   <path fill="#ae3724" stroke="none" d="M47 62l45-25h8L54 63v51h-7zm60 0 45-25h7l-45 26v51h-7Z"/>
+   <path stroke="#bb4930" d="M57 63h50M64 75h32m-32 27h32" stroke-width="2"/>
+   <text x="80" y="94" stroke="none" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" fill="#87291d" font-size="16" textLength="46" lengthAdjust="spacingAndGlyphs">BUTTER</text>
+  </g>
+ </g>
+</svg>

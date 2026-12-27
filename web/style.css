@@ -336,7 +336,7 @@ h1::before {
 :root { --ink:#762f29; --wash:#ffeed7; --page:#fffdf8; }
 nav { padding-block:.7rem; gap:.45rem 1rem; flex-wrap:wrap; }
 .mast { padding-block:.85rem; }
-.mast h1 { font-size:clamp(2rem,4.6vw,3.65rem); margin:.15rem 0 .45rem; }
+header h1 { font-size:clamp(2rem,4.6vw,3.65rem); margin:.15rem 0 .45rem; }
 .mast p { max-width:68ch; font-size:1rem; }
 .mast .actions { margin-top:.5rem; font-size:.94rem; }
 #basket { padding-top:1rem; }

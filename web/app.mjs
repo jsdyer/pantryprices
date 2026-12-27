@@ -1,3 +1,4 @@
+import { openTill } from "./till.mjs";
 import { atlasPackage, receiptLink, readReceipt } from "./connections.mjs";
 import {
   byId,
@@ -36,6 +37,7 @@ function periodLabel(period) {
 try {
   const data = await loadEdition("published prices");
   const tables = data.tables;
+  openTill(tables.urbanMonthly);
   const sourceChoices = Object.entries(tables).map(([id, x]) => [
     id,
     x.label + " · " + x.start + " to " + x.end,

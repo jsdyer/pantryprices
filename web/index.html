@@ -12,6 +12,7 @@
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/pantryprices/">
     <link rel="stylesheet" href="./international.css">
+    <link rel="stylesheet" href="./till.css">
     <script type="module" src="./international.mjs"></script>
   </head>
   <body>
@@ -20,9 +21,64 @@
         <nav>
           <a href="https://coolcode.ca/">CoolCode.ca</a
           ><a href="#coffee">Commodity to shelf</a><a href="#sources">Sources &amp; method</a>
+          <a href="#basket" id="till-skip">Build a basket ↓</a>
         </nav>
+        <h1>{{TITLE}}</h1>
         <div class="mast">
-          <h1>{{TITLE}}</h1>
+          <section id="till" aria-label="Urban Canadian grocery prices, 1940 to 1959" hidden>
+            <div class="shop-counter" role="group" aria-label="Average prices in cents">
+              <div class="groceries" role="group" aria-label="Pick a grocery">
+                <button type="button" data-item="bread">Bread</button>
+                <button type="button" data-item="eggs">Eggs</button>
+                <button type="button" data-item="butter">Butter</button>
+              </div>
+              <div class="till-display">
+                <img id="till-art" width="212" height="150" alt="">
+                <div class="price-box">
+                  <div id="till-unit"></div>
+                  <strong id="till-price" aria-live="polite" aria-atomic="true"></strong>
+                </div>
+              </div>
+              <div class="till-date">
+                <button id="till-prev" type="button" aria-label="Previous month">←</button>
+                <select id="till-month" aria-label="Grocery month"></select>
+                <select id="till-year" aria-label="Grocery year"></select>
+                <button id="till-next" type="button" aria-label="Next month">→</button>
+              </div>
+              <div class="till-chart">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path id="till-fill" fill="#23857135"></path>
+                  <path id="till-line" fill="none" stroke="#176454" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+                </svg>
+                <div id="till-cursor"></div>
+                <input type="range" aria-label="Explore monthly prices" id="till-range" min="0">
+              </div>
+              <div class="till-scale"><span>1940</span><span>Drag to change month</span><span>1959</span></div>
+            </div>
+            <div class="till-receipt">
+              <div class="ticket-header">Urban Canada <span>✦</span> Price quiz</div>
+              <div id="till-play">
+                <h2 id="till-prompt"></h2>
+                <div id="till-start"></div>
+                <div id="till-picks" role="group" aria-labelledby="till-prompt"></div>
+              </div>
+              <div id="till-result" tabindex="-1" hidden>
+                <div id="till-mark"></div>
+                <h2 id="till-count"></h2>
+                <div id="till-run"></div>
+                <div class="till-change"><span id="till-rise"></span><b id="till-delta"></b></div>
+                <div class="till-actions">
+                  <button type="button" id="till-again"></button>
+                  <button type="button" id="till-copy">Copy answer</button>
+                  <a id="till-share" hidden>Answer link</a>
+                </div>
+              </div>
+              <div class="till-footer">
+                <a id="till-basket"></a>
+                <a id="till-source"></a>
+              </div>
+            </div>
+          </section>
           <p>
             Price a Canadian shopping list across time or compare it with US and UK groceries. Choose your own dates and quantities.
           </p>
