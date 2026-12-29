@@ -6,6 +6,7 @@ from html import escape
 import json
 from urllib.parse import urlencode
 
+from price_pair import render_pair
 from province_pages import BASE, LICENCE, write_page
 
 ITEMS = ("butter", "bread", "eggs")
@@ -74,9 +75,10 @@ def publish_history(stage):
     intro = '<p>Each total includes one pound of butter, one pound of bread and one dozen eggs. Select a year to open all twelve months and adjust the quantities. The published monthly columns begin in January 1940 and end in December 1959.</p>'
     write_page(stage, "history/", "Monthly grocery prices in Canada, 1940–1959",
                "Explore 240 months of bread, butter and egg prices for urban Canada. Compare a three-item basket across the 1940s and 1950s.",
-               '<section><h2>How much did the basket cost?</h2>' + intro + coverage +
+               render_pair(months) + '<section><h2>How much did the basket cost?</h2>' + intro + coverage +
                '<p class="actions"><a href="1947-grocery-basket/">See what changed in 1947</a> · '
-               '<a href="../data/urban-monthly-prices.csv" download>Download all 720 monthly prices (CSV)</a></p></section>' + methods)
+               '<a href="../data/urban-monthly-prices.csv" download>Download all 720 monthly prices (CSV)</a></p></section>' + methods,
+               assets='<link rel="stylesheet" href="../pair.css"><script type="module" src="../pair.mjs"></script>')
     start, end = "1947-01", "1947-12"
     a, b = months[start], months[end]
     items = [row(label, [price(x), price(y), difference(x, y)]) for label, x, y in zip(PACKAGES, a, b)]

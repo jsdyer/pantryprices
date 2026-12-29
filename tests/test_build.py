@@ -75,6 +75,9 @@ class BuildTests(unittest.TestCase):
         dist = self.root / "dist"
         directory = (dist / "history/index.html").read_text()
         worked = (dist / "history/1947-grocery-basket/index.html").read_text()
+        self.assertIn('Eggs cost 21.2¢ less', directory)
+        self.assertIn('43.5¢', directory)
+        self.assertIn('64.7¢', directory)
         self.assertEqual(directory.count(">Compare 19"), 20)
         self.assertIn("101.4¢", worked)
         self.assertIn("135.1¢", worked)

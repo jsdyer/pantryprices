@@ -34,6 +34,21 @@ def main():
                 page.wait_for_function("document.querySelector('#edition').textContent.includes('UTC')")
                 page.wait_for_selector("#ingredients input")
                 root = page.url
+                page.goto(root+'history/')
+                page.set_viewport_size({"width":320,"height":700})
+                assert page.inner_text('#pair-answer') == 'Eggs cost 21.2¢ less'
+                page.click('#pair-flip')
+                assert page.inner_text('#pair-answer') == 'Eggs cost 10.8¢ more'
+                assert page.inner_text('#pair-eggs strong') == '70.9¢'
+                page.select_option('#pair-year','1941')
+                page.select_option('#pair-month','04')
+                assert page.inner_text('#pair-answer') == 'Eggs cost 10.8¢ less'
+                assert 'from=1941-04&to=1941-11' in page.get_attribute('#pair-basket','href')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.click('#pair-basket')
+                page.wait_for_selector('#ingredients input')
+                page.goto(root)
+                page.wait_for_selector('#till-picks button:first-child')
                 page.set_viewport_size({"width": 320, "height": 568})
                 assert page.locator("#till-price").inner_text() == "6.7¢"
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
@@ -136,7 +151,7 @@ def main():
                 download = capture.value
                 assert download.suggested_filename.endswith(".csv")
                 assert len(Path(download.path()).read_text().splitlines()) >= 2
-                page.get_by_role("link", name="Explore monthly grocery prices from 1940 to 1959").click()
+                page.get_by_role("link", name="Eggs or butter? Compare 1940–1959").click()
                 page.get_by_role("link", name="See what changed in 1947").click()
                 assert "135.1¢" in page.locator("main").inner_text()
                 page.set_viewport_size({"width": 390, "height": 844})

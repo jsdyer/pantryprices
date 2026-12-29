@@ -1,0 +1,36 @@
+/* Printed monthly prices with the existing till illustrations. */
+header .wrap {padding-block:.7rem;display:flex;align-items:center;gap:.8rem;justify-content:space-between}
+header nav {border:0;padding:0;gap:.5rem;font-size:.92rem}
+header .mast {padding:0;order:-1}
+header .mast p {display:none}
+header .mast h1 {font-size:clamp(1.44rem,3vw,2rem);margin:0;line-height:1.1}
+#market {display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:clamp(1rem,4vw,3rem);
+  margin:1rem 0 0;padding:clamp(1rem,3vw,2rem);background:#174c41;color:#fffdf4;
+  border:0;border-radius:1rem;position:relative}
+#market::before {content:"";height:.5rem;position:absolute;inset:0 0 auto;border-radius:1rem 1rem 0 0;
+  background:repeating-linear-gradient(90deg,#f9d89f 0 1.3rem,#b23b24 1.3rem 2.6rem)}
+#pair-date {margin:.3rem 0;font-weight:700;font-size:1rem;color:#ffe2aa}
+#pair-answer {font-size:clamp(1.66rem,4vw,2.65rem);color:white;font-weight:bold;line-height:1.12}
+.tickets,.pair-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.tickets {margin-top:.95rem}
+.ticket {display:grid;justify-items:center;align-content:center;gap:.2rem;background:#fff3dd;color:#402d25;
+  padding:.7rem .3rem;border-radius:.48rem;line-height:1.2;text-align:center}
+.ticket img {width:clamp(5rem,10vw,8rem);height:auto}
+.ticket b {font-size:clamp(.91rem,1.8vw,1.12rem)}
+.ticket strong {font:700 clamp(1.7rem,4vw,2.45rem)/1.1 Georgia,serif;color:#88371b;font-variant-numeric:tabular-nums}
+#pair-flip {width:100%;background:#ffd680;border:1px solid #f4b44d;color:#38210a;min-height:46px;font-weight:bold;font-size:1.08rem}
+#pair-flip:hover {background:#ffe6ad}
+#market :focus-visible {outline:3px solid #ffe9aa;outline-offset:3px}
+.pair-fields {margin-top:.65rem;grid-template-columns:1.4fr 1fr}
+.pair-fields select {color:#19312c;min-width:0;min-height:44px;padding-inline:.45rem;font-size:1rem}
+.pair-actions p {margin:.7rem 0 .5rem;color:#ddede3;font-size:.94rem;line-height:1.38}
+#pair-basket {color:#ffdf9f;font-weight:bold}
+@media (max-width:46rem) {
+  #market {grid-template-columns:minmax(0,1fr);gap:.85rem;margin-top:.65rem}
+  header .wrap {display:block}
+  header nav {margin-bottom:.42rem}
+  .tickets {margin-top:.66rem}
+  .ticket {padding:.45rem .1rem}
+  .ticket img {width:4.8rem}
+  .pair-fields {font-size:.9rem}
+}
